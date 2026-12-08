@@ -1,0 +1,223 @@
+/* Styles for AWE Image Optimizer Bulk Processing Page and Dashboard */
+.aweio-wrap {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.aweio-dashboard {
+    max-width: 1000px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.aweio-dashboard h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.aweio-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.aweio-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #e2e4e7;
+    flex: 1 1 100%;
+}
+
+.aweio-stats-card {
+    flex: 1 1 60%;
+}
+
+.aweio-settings-card {
+    flex: 1 1 35%;
+}
+
+.aweio-card h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 18px;
+}
+
+/* Stats Grid */
+.aweio-stats-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.aweio-stat-box {
+    flex: 1;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.aweio-stat-box h3 {
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    color: #2271b1;
+}
+
+.aweio-stat-box p {
+    margin: 0;
+    font-size: 13px;
+    color: #646970;
+    font-weight: 600;
+}
+
+.aweio-stat-box.success h3 {
+    color: #46b450;
+}
+
+.aweio-stat-box.warning h3 {
+    color: #d63638;
+}
+
+.aweio-stat-box.highlight h3 {
+    color: #8224e3; /* Premium purple color for space saved */
+}
+
+/* Dashboard Progress */
+.aweio-overall-progress {
+    margin-bottom: 25px;
+}
+
+.aweio-overall-progress p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.aweio-bulk-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 16px !important;
+}
+
+/* Settings Form */
+.aweio-settings-card .form-table th {
+    width: 100%;
+    display: block;
+    padding-bottom: 5px;
+}
+
+.aweio-settings-card .form-table td {
+    display: block;
+    padding-bottom: 20px;
+}
+
+/* Progress Bar (Shared) */
+.aweio-progress-container {
+    background-color: #f1f1f1;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+    margin: 0 0 20px;
+    overflow: hidden;
+    position: relative;
+    height: 30px;
+}
+
+.aweio-progress-bar {
+    height: 100%;
+    position: relative;
+}
+
+.aweio-progress-fill {
+    background-color: #2271b1;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.aweio-progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+.aweio-progress-fill[style*="width: 0"],
+.aweio-progress-fill[style*="width: 1%"],
+.aweio-progress-fill[style*="width: 2%"],
+.aweio-progress-fill[style*="width: 3%"] + .aweio-progress-text {
+    color: #333;
+    text-shadow: none;
+}
+
+/* Log */
+.aweio-status {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #3c434a;
+}
+
+.aweio-log {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.aweio-log-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aweio-log-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #646970;
+}
+
+.aweio-log-list li:last-child {
+    border-bottom: none;
+}
+
+.aweio-log-list li.success {
+    color: #46b450;
+}
+
+.aweio-log-list li.error {
+    color: #d63638;
+}
+
+.aweio-return-btn {
+    display: inline-block;
+    padding: 8px 15px;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .aweio-stats-grid {
+        flex-direction: column;
+    }
+}

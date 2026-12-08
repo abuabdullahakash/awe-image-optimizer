@@ -1,0 +1,32 @@
+name: Release Plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    name: Build WordPress Plugin ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package awe-image-optimizer.zip
+        run: |
+          mkdir -p /tmp/pkg/awe-image-optimizer
+          cp -r awe-image-optimizer.php uninstall.php readme.txt LICENSE CHANGELOG.md assets includes /tmp/pkg/awe-image-optimizer/
+          cd /tmp/pkg
+          zip -r "${{ github.workspace }}/awe-image-optimizer.zip" awe-image-optimizer/
+          ls -lh "${{ github.workspace }}/awe-image-optimizer.zip"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: awe-image-optimizer.zip
+          generate_release_notes: true
