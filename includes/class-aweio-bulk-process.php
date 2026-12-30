@@ -262,7 +262,6 @@ class AWEIO_Bulk_Process {
 						<h1><?php esc_html_e( 'AWE Image Optimizer - Bulk Processing', 'awe-image-optimizer' ); ?></h1>
 						<p class="aweio-subtitle"><?php esc_html_e( 'Images are processed sequentially to keep shared hosting stable. Use Pause/Resume anytime.', 'awe-image-optimizer' ); ?></p>
 					</div>
-					<span class="aweio-pill aweio-pill-version">v<?php echo esc_html( AWEIO_VERSION ); ?></span>
 				</div>
 
 				<div class="aweio-progress-container">

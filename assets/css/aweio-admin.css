@@ -121,7 +121,82 @@
 
 .aweio-notice {
     margin: 0 0 20px 0 !important;
+    border-radius: 10px;
+}
+
+/* Settings Saved / Error Notification Banner */
+.aweio-notice-wrap:empty {
+    display: none;
+}
+
+.aweio-notice-wrap .notice {
+    margin: 0 0 20px 0 !important;
+    padding: 12px 42px 12px 16px !important;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aweio-notice-wrap .notice-success,
+.aweio-notice-wrap .updated {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+    color: #065f46;
+}
+
+.aweio-notice-wrap .notice-error,
+.aweio-notice-wrap .error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+.aweio-notice-wrap .notice p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Micro-interactions & Focus Accessibility */
+.aweio-settings-card .button-primary,
+.aweio-bulk-btn,
+.aweio-btn-danger {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aweio-settings-card .button-primary:focus-visible,
+.aweio-bulk-btn:focus-visible,
+.aweio-btn-danger:focus-visible,
+.aweio-settings-table input:focus-visible,
+.aweio-settings-table select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.aweio-settings-card .submit .button-primary {
+    width: 100%;
+    padding: 8px 16px;
+    height: auto;
     border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.aweio-settings-card .submit .button-primary:hover,
+.aweio-settings-card .submit .button-primary:focus {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.35);
 }
 
 /* Main Full-Width Grid */

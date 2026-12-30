@@ -3,7 +3,7 @@
  * Plugin Name:       AWE Image Optimizer
  * Plugin URI:        https://github.com/abuabdullahakash/awe-image-optimizer
  * Description:       Zero-bloat local WebP and AVIF image optimizer with memory guard, max-width resize, URL sync, Media Library savings, backup manager, and WP-CLI.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Author:            Abu Abdullah Akash
  * Author URI:        https://www.linkedin.com/in/akash-wpexpert
  * License:           GPLv2 or later
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define Plugin Constants.
 if ( ! defined( 'AWEIO_VERSION' ) ) {
-	define( 'AWEIO_VERSION', '2.0.0' );
+	define( 'AWEIO_VERSION', '2.0.1' );
 }
 if ( ! defined( 'AWEIO_PLUGIN_DIR' ) ) {
 	define( 'AWEIO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -129,6 +129,8 @@ final class AWEIO_Plugin {
 	 */
 	private function define_hooks() {
 		if ( is_admin() ) {
+			add_filter( 'plugin_row_meta', array( $this, 'open_plugin_links_in_new_tab' ), 10, 2 );
+
 			$bulk_process = new AWEIO_Bulk_Process();
 			$bulk_process->init();
 
@@ -144,6 +146,27 @@ final class AWEIO_Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) && class_exists( 'AWEIO_CLI' ) ) {
 			WP_CLI::add_command( 'aweio', 'AWEIO_CLI' );
 		}
+	}
+
+	/**
+	 * Open Author and Visit plugin site links in a new browser tab on plugins.php.
+	 *
+	 * @param array  $links Existing plugin row meta links.
+	 * @param string $file  Current plugin basename.
+	 * @return array
+	 */
+	public function open_plugin_links_in_new_tab( $links, $file ) {
+		if ( plugin_basename( __FILE__ ) !== $file || ! is_array( $links ) ) {
+			return $links;
+		}
+
+		foreach ( $links as $index => $link ) {
+			if ( is_string( $link ) && false !== strpos( $link, '<a ' ) && false === strpos( $link, 'target=' ) ) {
+				$links[ $index ] = str_replace( '<a ', '<a target="_blank" rel="noopener noreferrer" ', $link );
+			}
+		}
+
+		return $links;
 	}
 }
 

@@ -4,6 +4,13 @@ All notable changes to **AWE Image Optimizer** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-30
+
+### Fixed & Improved
+- Added dismissible Settings saved/error notification banner (`settings_errors()`) below the dashboard header with crisp emerald/red styling, full-width primary Save button hover lift, and `2px` focus outlines.
+- Removed the version badge pill from the dashboard and bulk processing page headers.
+- Updated `plugins.php` row meta filter so Author and Visit plugin site links open in a new tab (`target="_blank" rel="noopener noreferrer"`).
+
 ## [2.0.0] - 2026-12-30
 
 ### Added

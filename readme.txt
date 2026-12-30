@@ -3,7 +3,7 @@ Contributors: abuabdullahakash
 Tags: image optimizer, webp, avif, image compression, performance
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -52,6 +52,11 @@ Use the built-in WP-CLI commands over SSH: `wp aweio stats`, `wp aweio optimize 
 No. Restore metadata is preserved by default unless you enable **Uninstall Data Cleanup** in Settings.
 
 == Changelog ==
+
+= 2.0.1 =
+* UI/UX: Added dismissible Settings saved/error notification banner (`settings_errors()`) directly below the dashboard header with accessible focus outlines and hover polish.
+* UI/UX: Removed version badge pill from the dashboard and bulk processing page headers for a cleaner layout.
+* UX: Made Author and Visit plugin site links on `plugins.php` open in a new tab (`target="_blank" rel="noopener noreferrer"`).
 
 = 2.0.0 =
 * Feature: Added optional AVIF encoding support with automatic server detection and safe fallback to WebP.

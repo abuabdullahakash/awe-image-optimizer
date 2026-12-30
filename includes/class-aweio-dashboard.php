@@ -283,7 +283,6 @@ class AWEIO_Dashboard {
 				<div class="aweio-header-title">
 					<div class="aweio-title-row">
 						<h1><?php esc_html_e( 'AWE Image Optimizer', 'awe-image-optimizer' ); ?></h1>
-						<span class="aweio-pill aweio-pill-version">v<?php echo esc_html( AWEIO_VERSION ); ?></span>
 						<span class="aweio-pill aweio-pill-zero"><?php esc_html_e( '0 KB Frontend CSS/JS', 'awe-image-optimizer' ); ?></span>
 					</div>
 					<p class="aweio-subtitle"><?php esc_html_e( 'Zero-SaaS local WebP/AVIF conversion with memory guard, max-width resize, URL sync, and WP-CLI.', 'awe-image-optimizer' ); ?></p>
@@ -315,6 +314,10 @@ class AWEIO_Dashboard {
 						?>
 					</span>
 				</div>
+			</div>
+
+			<div class="aweio-notice-wrap">
+				<?php settings_errors(); ?>
 			</div>
 
 			<?php if ( ! $webp_ready && ! $avif_ready ) : ?>
