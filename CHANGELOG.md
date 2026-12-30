@@ -4,6 +4,28 @@ All notable changes to **AWE Image Optimizer** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-30
+
+### Added
+- **Optional AVIF Support:** Added `server_supports_avif()`, `server_supports_format()`, and `get_target_format()` with safe fallback to WebP when the host lacks AVIF support.
+- **PHP Memory Guard & APNG Check:** Added `has_sufficient_memory_for_image()` to prevent shared-hosting HTTP 500 OOM crashes and `is_animated_png()` to preserve animated PNGs.
+- **Optional Max-Width Resize:** Added `aweio_max_width` setting (`0` disabled, clamps `600` to `6000` px) applied before encoding without upscaling.
+- **Media Library Savings Column:** Added **AWE Optimization** column displaying `WEBP`/`AVIF` badges, percentage saved, and bytes saved per attachment.
+- **Backup Disk Manager:** Added `get_backup_storage_stats()` and `clear_all_backups()` with `realpath()` uploads containment and 1-click **Clear All Backups** dashboard control.
+- **Pause / Resume & Retry Failed UI:** Upgraded `assets/js/aweio-admin.js` with Pause/Resume state handling, Retry Failed queue, and full-width dashboard redesign with server diagnostics pills.
+- **WP-CLI Module:** Added `includes/class-aweio-cli.php` providing `wp aweio stats`, `optimize`, `restore`, and `clear-backups`.
+
+### Changed
+- **Zero Frontend Class Loads:** Lazy-loaded `AWEIO_Optimizer` only in `wp-admin`, REST requests, WP-CLI, and cron; `0 KB` frontend CSS/JS and `0` frontend DB queries.
+- **Targeted URL Sync:** Skipped URL reference scanning completely on brand-new uploads and replaced table-wide `UPDATE ... LIKE` queries with targeted `SELECT` lookups + primary-key `UPDATE` queries strictly on `post_content` and `_elementor_data`.
+- **Accurate Restore Accounting:** Shared `AWEIO_Optimizer::restore_attachment()` across AJAX and WP-CLI, decrementing `aweio_total_space_saved` using per-image `_aweio_saved_bytes` meta.
+- **Safe Opt-In Uninstall:** `uninstall.php` now preserves settings and restore metadata by default unless **Uninstall Data Cleanup** is enabled.
+
+### Security & WordPress.org Compliance
+- Fixed both un-prepared SQL queries in `class-aweio-dashboard.php` using inline `$wpdb->prepare()`.
+- Removed raw inline `<script>` tag from `render_processing_page()` in favor of `data-ids` attribute on `#aweio-bulk-app`.
+- Removed deprecated `load_plugin_textdomain()`, added `/* translators: ... */` comments on all placeholder gettext calls, and updated `Tested up to: 7.2`.
+
 ## [1.1.0] - 2026-12-08
 
 ### Security
@@ -13,7 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - **Upload Metadata Corruption:** Updated `auto_optimize_upload()` to pass WordPress's in-memory `$metadata` directly to `process_attachment()`, preventing blank metadata / lost thumbnails on newly uploaded images.
-- **Broken Image Links Prevention (`404` Sync):** Added `AWEIO_Optimizer::replace_url_references()` to synchronize relative `.jpg`/`.png` <-> `.webp` URLs across `post_content` and Elementor `_elementor_data` (both unescaped and JSON-escaped slashes) during optimization and restore, and set `aweio_backup_original` safely to `true` by default.
+- **Broken Image Links Prevention (`404` Sync):** Added `AWEIO_Optimizer::replace_url_references()` to synchronize relative `.jpg`/`.png` <-> `.webp` URLs across `post_content` and Elementor `_elementor_data` during optimization and restore, and set `aweio_backup_original` safely to `true` by default.
 - **WebP Size Guard & Server Capability Check:** Added `server_supports_webp()` checks (`wp_image_editor_supports`) with a clear Dashboard notice and discarded WebP outputs that are not smaller than the source image.
 - **Restore & Stats Fixes:** Fixed undefined `$base_dir` in metadata-based restores, restricted stats and bulk IDs to `post_status = 'inherit'`, fixed `add_submenu_page('null', ...)` deprecation, and returned structured `{status, message}` AJAX responses.
 

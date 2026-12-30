@@ -1,136 +1,246 @@
-/* Styles for AWE Image Optimizer Bulk Processing Page and Dashboard */
+/* AWE Image Optimizer v2.0.0 - Modern Full-Width Admin Styles */
 .aweio-wrap {
-    max-width: 800px;
-    margin: 20px auto;
-    background: #fff;
-    padding: 30px;
-    border: 1px solid #ccd0d4;
-    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 16px 0 0 0;
+    padding-right: 20px;
 }
 
-.aweio-dashboard {
-    max-width: 1000px;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
+.aweio-wrap *,
+.aweio-wrap *::before,
+.aweio-wrap *::after {
+    box-sizing: border-box;
 }
 
-.aweio-dashboard h1 {
-    font-size: 24px;
-    margin-bottom: 20px;
-    border-bottom: none;
-    padding-bottom: 0;
+.aweio-bulk-wrap {
+    max-width: 960px;
 }
 
-.aweio-flex-container {
+/* Header Bar */
+.aweio-header-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.aweio-card {
-    background: #fff;
-    padding: 25px;
+.aweio-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.aweio-header-bar h1,
+.aweio-bulk-header h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.aweio-subtitle {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.aweio-bulk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Pills & Diagnostic Badges */
+.aweio-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.aweio-pill-version {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.aweio-pill-zero {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.aweio-diag-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.aweio-diag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    border: 1px solid #e2e4e7;
-    flex: 1 1 100%;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #e2e8f0;
 }
 
-.aweio-stats-card {
-    flex: 1 1 60%;
+.aweio-diag-pill.is-ok {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
 }
 
-.aweio-settings-card {
-    flex: 1 1 35%;
+.aweio-diag-pill.is-err {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.aweio-diag-pill.is-neutral {
+    background: #f8fafc;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+.aweio-notice {
+    margin: 0 0 20px 0 !important;
+    border-radius: 8px;
+}
+
+/* Main Full-Width Grid */
+.aweio-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.aweio-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Cards */
+.aweio-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.aweio-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .aweio-card h2 {
-    margin-top: 0;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #eee;
-    font-size: 18px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
 }
 
-/* Stats Grid */
+.aweio-target-chip,
+.aweio-backup-size-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* KPI Stats Grid */
 .aweio-stats-grid {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .aweio-stat-box {
-    flex: 1;
-    background: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 20px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 12px;
     text-align: center;
 }
 
 .aweio-stat-box h3 {
-    margin: 0 0 5px 0;
-    font-size: 28px;
-    color: #2271b1;
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2563eb;
+    line-height: 1.2;
 }
 
 .aweio-stat-box p {
     margin: 0;
-    font-size: 13px;
-    color: #646970;
+    font-size: 12px;
     font-weight: 600;
+    color: #475569;
 }
 
 .aweio-stat-box.success h3 {
-    color: #46b450;
+    color: #059669;
 }
 
 .aweio-stat-box.warning h3 {
-    color: #d63638;
+    color: #d97706;
 }
 
 .aweio-stat-box.highlight h3 {
-    color: #8224e3; /* Premium purple color for space saved */
+    color: #7c3aed;
 }
 
-/* Dashboard Progress */
+/* Progress Bar */
 .aweio-overall-progress {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-.aweio-overall-progress p {
+.aweio-progress-label {
+    font-size: 13px;
     font-weight: 600;
+    color: #334155;
     margin-bottom: 8px;
 }
 
-.aweio-bulk-btn {
-    width: 100%;
-    text-align: center;
-    font-size: 16px !important;
-}
-
-/* Settings Form */
-.aweio-settings-card .form-table th {
-    width: 100%;
-    display: block;
-    padding-bottom: 5px;
-}
-
-.aweio-settings-card .form-table td {
-    display: block;
-    padding-bottom: 20px;
-}
-
-/* Progress Bar (Shared) */
 .aweio-progress-container {
-    background-color: #f1f1f1;
-    border-radius: 4px;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
-    margin: 0 0 20px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
     overflow: hidden;
     position: relative;
-    height: 30px;
+    height: 26px;
+    margin-bottom: 14px;
 }
 
 .aweio-progress-bar {
@@ -139,50 +249,73 @@
 }
 
 .aweio-progress-fill {
-    background-color: #2271b1;
+    background: #2563eb;
     height: 100%;
     width: 0%;
-    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .aweio-progress-text {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-weight: bold;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
 }
 
 .aweio-progress-fill[style*="width: 0"],
 .aweio-progress-fill[style*="width: 1%"],
 .aweio-progress-fill[style*="width: 2%"],
 .aweio-progress-fill[style*="width: 3%"] + .aweio-progress-text {
-    color: #333;
+    color: #0f172a;
     text-shadow: none;
 }
 
-/* Log */
+/* Bulk Controls & Log */
+.aweio-bulk-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+}
+
+.aweio-processing-panel {
+    margin-top: 18px;
+}
+
+.aweio-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
 .aweio-status {
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 20px;
-    color: #3c434a;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.aweio-bulk-controls {
+    display: flex;
+    gap: 8px;
 }
 
 .aweio-log {
-    background: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 15px;
-    height: 300px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    height: 260px;
     overflow-y: auto;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 
 .aweio-log-list {
@@ -193,9 +326,9 @@
 
 .aweio-log-list li {
     padding: 5px 0;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
-    color: #646970;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #475569;
 }
 
 .aweio-log-list li:last-child {
@@ -203,21 +336,171 @@
 }
 
 .aweio-log-list li.success {
-    color: #46b450;
+    color: #047857;
+}
+
+.aweio-log-list li.skipped {
+    color: #b45309;
 }
 
 .aweio-log-list li.error {
-    color: #d63638;
+    color: #b91c1c;
+    font-weight: 600;
 }
 
 .aweio-return-btn {
     display: inline-block;
-    padding: 8px 15px;
+}
+
+/* Backup Manager */
+.aweio-backup-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.aweio-backup-meta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.aweio-btn-danger {
+    color: #b91c1c !important;
+    border-color: #fca5a5 !important;
+    background: #fef2f2 !important;
+}
+
+.aweio-btn-danger:hover:not(:disabled),
+.aweio-btn-danger:focus:not(:disabled) {
+    background: #fee2e2 !important;
+    border-color: #f87171 !important;
+    color: #991b1b !important;
+}
+
+.aweio-cli-hint {
+    margin: 14px 0 0 0;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.aweio-cli-hint code {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Settings Table */
+.aweio-settings-table {
+    margin-top: 0;
+}
+
+.aweio-settings-table th {
+    width: 100%;
+    display: block;
+    padding: 10px 0 4px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.aweio-settings-table td {
+    display: block;
+    padding: 0 0 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.aweio-settings-table tr:last-child td {
+    border-bottom: none;
+}
+
+.aweio-input-full {
+    width: 100%;
+    max-width: 100%;
+}
+
+.aweio-checkbox-label {
+    font-size: 13px;
+    color: #334155;
+}
+
+.aweio-settings-card .submit {
+    margin: 12px 0 0 0;
+    padding: 0;
+}
+
+/* Media Library Column Badges */
+.aweio-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+.aweio-badge-webp {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.aweio-badge-avif {
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+}
+
+.aweio-badge-pending {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.aweio-col-meta {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.aweio-muted {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.aweio-inline-restore {
+    color: #b91c1c;
 }
 
 /* Responsive */
+@media (max-width: 1120px) {
+    .aweio-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 782px) {
+    .aweio-wrap {
+        padding-right: 10px;
+    }
+
     .aweio-stats-grid {
-        flex-direction: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aweio-header-bar {
+        padding: 16px;
     }
 }

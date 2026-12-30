@@ -1,15 +1,15 @@
 # AWE Image Optimizer
 
-Blazing-fast, zero-dependency WordPress **WebP Image Optimizer** using native server `GD` / `Imagick` editors with automatic upload conversion, post & Elementor URL syncing, smart size guards, safe original backup/restore, and one-click cache auto-healing.
+Blazing-fast, zero-dependency WordPress **WebP & AVIF Image Optimizer** using native server `GD` / `Imagick` editors with zero frontend overhead, PHP memory guard, optional max-width resize, targeted post & Elementor URL syncing, Media Library savings column, Backup Disk Manager, Pause/Resume bulk UI, and WP-CLI support.
 
-[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v1.1.0%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest/download/awe-image-optimizer.zip)
+[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v2.0.0%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest/download/awe-image-optimizer.zip)
 
 [![CI](https://github.com/abuabdullahakash/awe-image-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/abuabdullahakash/awe-image-optimizer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/abuabdullahakash/awe-image-optimizer?label=release)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/abuabdullahakash/awe-image-optimizer/total?label=downloads)](https://github.com/abuabdullahakash/awe-image-optimizer/releases)
-![WordPress 5.8 - 7.1](https://img.shields.io/badge/WordPress-5.8%20--%207.1-21759b?logo=wordpress&logoColor=white)
+![WordPress 5.8 - 7.2](https://img.shields.io/badge/WordPress-5.8%20--%207.2-21759b?logo=wordpress&logoColor=white)
 ![PHP 7.4 - 8.5](https://img.shields.io/badge/PHP-7.4%20--%208.5-777bb4?logo=php&logoColor=white)
-![Zero SaaS / Native WebP](https://img.shields.io/badge/WebP-Zero%20SaaS%20%2F%20Local-059669)
+![0 KB Frontend CSS/JS](https://img.shields.io/badge/Frontend-0%20KB%20CSS%2FJS-059669)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-orange.svg)](LICENSE)
 
 ---
@@ -17,40 +17,44 @@ Blazing-fast, zero-dependency WordPress **WebP Image Optimizer** using native se
 ## 1-Click Installation
 
 1. Click the blue **Download Plugin ZIP** button above to download `awe-image-optimizer.zip`.
-2. In your WordPress admin dashboard, go to **Plugins → Add New → Upload Plugin**.
+2. In your WordPress admin dashboard, go to **Plugins -> Add New -> Upload Plugin**.
 3. Upload `awe-image-optimizer.zip`, click **Install Now**, and then **Activate**.
-4. Open **AWE Optimizer** in the WordPress admin sidebar to review stats, adjust compression quality, and optimize your library.
+4. Open **AWE Optimizer** in the WordPress admin sidebar to check server diagnostics, pick WebP or AVIF, configure optional max-width resize, and optimize your library.
 
 ---
 
-## Engineering & Security Highlights (`v1.1.0`)
+## What's New in `v2.0.0`
 
-- **Metadata-Safe Auto-Optimization:** Hooks `wp_generate_attachment_metadata` using in-memory `$metadata` directly rather than premature DB lookups, converting the main file and every registered thumbnail cleanly.
-- **Zero-404 Post & Elementor URL Sync:** Automatically rewrites relative upload paths inside `wp_posts.post_content` and `_elementor_data` JSON (handling both unescaped `/` and JSON-escaped `\/` slashes) during WebP conversion and reverses them during Restore.
-- **Compression Size Guard & Capability Detection:** Checks `wp_image_editor_supports(['mime_type' => 'image/webp'])` upfront and discards any WebP conversion that is not smaller than the source JPG/PNG.
-- **Authorization & Input Hardening:** Enforces `manage_options` on settings/dashboard/bulk queries, per-attachment `current_user_can('edit_post', $id)` on single & restore actions, strict `aweio_batch_<12alnum>` transient validation, and `realpath()` upload-directory containment during restores.
-- **Zero SaaS Limits & Clean Uninstall:** 100% local server execution via WordPress core image editors with safe original backups enabled by default (`_aweio_original_file`) and clean `uninstall.php` cleanup.
-
----
-
-## Features
-
-- **Auto-Optimize on Upload:** Converts new `JPG` and `PNG` uploads (and generated thumbnails) to WebP automatically.
-- **Bulk Library & Inline Media Actions:** Run **Optimize All Remaining Images** from the **AWE Optimizer** dashboard, select items via Media Library bulk actions (**Optimize to WebP (AWE)**), or convert/restore single attachments inline.
-- **Reversible Backups:** Stores original relative file paths cleanly so **Restore Original** regenerates metadata and deletes temporary WebP files without leaving broken links.
-- **Auto-Heal Caches:** Automatically clears caches for **Elementor**, **Divi**, **WP Rocket**, **LiteSpeed Cache**, **W3 Total Cache**, and **Autoptimize** after bulk runs.
+- **Zero Frontend Class Loads (`0 KB` Frontend):** Loads `AWEIO_Optimizer` strictly inside `wp-admin`, REST requests, WP-CLI, and cron. Normal visitor traffic executes zero plugin classes and zero DB queries.
+- **Optional AVIF Format Support:** Auto-detects server `GD`/`Imagick` AVIF encoding and lets you switch cleanly between **WebP** and **AVIF** with safe automatic fallback to WebP.
+- **PHP Memory Guard & APNG Protection:** Estimates decode/encode RAM usage before calling `wp_get_image_editor()` to prevent 500 OOM crashes on shared hosting, and skips animated PNG (`APNG`) files safely.
+- **Optional Max-Width Resize Cap:** Downscale oversized uploads (e.g. `2560px`) before encoding while preserving aspect ratio and never upscaling (`0` disables resize).
+- **Targeted URL Sync (Zero Upload Scans):** Skips URL reference scanning on brand-new uploads and uses targeted `SELECT` + primary-key `UPDATE` queries strictly on `wp_posts.post_content` and `_elementor_data` JSON during existing media optimization/restore.
+- **Media Library Savings Column:** Displays `WEBP`/`AVIF` badges, exact percent saved, and saved bytes directly inside the Media Library list view.
+- **Modern Full-Width Dashboard + Pause/Resume + Backup Manager:** Live server diagnostic pills, **Pause / Resume / Retry Failed** bulk controls, disk usage counter, 1-click **Clear All Backups**, accurate restore counter decrement, and safe opt-in uninstall cleanup.
+- **WP-CLI Commands:** Run massive Media Library optimizations from SSH with zero browser timeouts.
 
 ---
 
-## Complete User Manual
+## WP-CLI Usage
 
-1. Go to **AWE Optimizer** in the WordPress admin sidebar.
-2. Verify that no **WebP Not Supported** warning appears (if shown, enable `WebP` in your hosting PHP `GD` or `Imagick` extension).
-3. Configure settings under **Settings**:
-   - **WebP Quality (`1–100`):** Recommended `85` for visually lossless balance.
-   - **Auto-Optimize on Upload:** Enable to convert new uploads automatically.
-   - **Backup Original Images:** Keep enabled (default) to retain original JPG/PNG files and enable 1-click **Restore Original**.
-4. Click **Optimize All Remaining Images** to process existing library images sequentially via AJAX without timing out shared hosting workers.
+```bash
+# View counts, engine support, space saved, and backup disk usage
+wp aweio stats
+
+# Optimize up to 500 unoptimized JPG/PNG attachments
+wp aweio optimize --limit=500
+
+# Optimize or restore a single attachment by ID
+wp aweio optimize --id=123
+wp aweio restore --id=123
+
+# Restore all attachments that have verified backups
+wp aweio restore --all
+
+# Delete verified original backup files from disk
+wp aweio clear-backups --yes
+```
 
 ---
 
@@ -58,27 +62,28 @@ Blazing-fast, zero-dependency WordPress **WebP Image Optimizer** using native se
 
 ```text
 awe-image-optimizer/
-├── awe-image-optimizer.php              # Plugin bootstrap & upload filter registration
-├── uninstall.php                        # Cleans options, transients & _aweio_original_file meta
+├── awe-image-optimizer.php              # Lazy request-scoped bootstrap & activation defaults
+├── uninstall.php                        # Safe opt-in cleanup preserving restore pointers by default
 ├── readme.txt                           # WordPress.org plugin directory readme
 ├── CHANGELOG.md                         # Release notes
 ├── LICENSE                              # GNU GPLv2+ license
 ├── includes/
-│   ├── class-aweio-optimizer.php        # Core WebP converter, size guard, WebP check & URL sync
-│   ├── class-aweio-bulk-process.php     # Bulk/inline actions, restore & multi-plugin cache auto-heal
-│   └── class-aweio-dashboard.php        # Analytics dashboard, settings registration & stats cache
+│   ├── class-aweio-optimizer.php        # Core WebP/AVIF engine, memory guard, resize, URL sync, restore & backup manager
+│   ├── class-aweio-bulk-process.php     # Media Library savings column, bulk/inline actions & cache auto-heal
+│   ├── class-aweio-dashboard.php        # Full-width dashboard, diagnostics, settings & prepared queries
+│   └── class-aweio-cli.php              # WP-CLI commands (stats, optimize, restore, clear-backups)
 └── assets/
-    ├── css/aweio-admin.css              # Dashboard & bulk progress UI styles
-    └── js/aweio-admin.js                # Sequential AJAX optimizer & restore controller
+    ├── css/aweio-admin.css              # Modern full-width 8pt admin & badge styles
+    └── js/aweio-admin.js                # Pause/Resume/Retry queue & Backup Manager AJAX controller
 ```
 
 ---
 
 ## Verification & Compatibility
 
-- **PHP CI Matrix:** Verified syntax checks (`php -l`) across **PHP 7.4, 8.1, 8.2, 8.3, 8.4, and 8.5** via [GitHub Actions](.github/workflows/ci.yml).
-- **JavaScript Check:** Verified `assets/js/aweio-admin.js` syntax via Node.js `node --check`.
-- **WordPress Target:** Built and updated for **WordPress 5.8 through 7.1**.
+- **PHP Syntax Lint:** Verified across **PHP 7.4 - 8.5**.
+- **Security Audit:** Verified clean with `WP Security Guard` (zero Critical/High/Medium/Low findings, inline `$wpdb->prepare()`, `realpath()` containment, zero raw inline `<script>` tags).
+- **WordPress Target:** Built for **WordPress 5.8 through 7.2**.
 
 ---
 
