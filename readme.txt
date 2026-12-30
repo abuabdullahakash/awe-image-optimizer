@@ -3,7 +3,7 @@ Contributors: abuabdullahakash
 Tags: image optimizer, webp, avif, image compression, performance
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -52,6 +52,9 @@ Use the built-in WP-CLI commands over SSH: `wp aweio stats`, `wp aweio optimize 
 No. Restore metadata is preserved by default unless you enable **Uninstall Data Cleanup** in Settings.
 
 == Changelog ==
+
+= 2.0.2 =
+* Bug Fix: Updated `$meta['filesize']` and thumbnail `$meta['sizes'][ $size ]['filesize']` after conversion so WordPress Media Library Attachment Details displays the real compressed WebP/AVIF file size instead of the old JPG/PNG size.
 
 = 2.0.1 =
 * UI/UX: Added dismissible Settings saved/error notification banner (`settings_errors()`) directly below the dashboard header with accessible focus outlines and hover polish.

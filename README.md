@@ -2,7 +2,7 @@
 
 Blazing-fast, zero-dependency WordPress **WebP & AVIF Image Optimizer** using native server `GD` / `Imagick` editors with zero frontend overhead, PHP memory guard, optional max-width resize, targeted post & Elementor URL syncing, Media Library savings column, Backup Disk Manager, Pause/Resume bulk UI, and WP-CLI support.
 
-[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v2.0.1%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest/download/awe-image-optimizer.zip)
+[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v2.0.2%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest/download/awe-image-optimizer.zip)
 
 [![CI](https://github.com/abuabdullahakash/awe-image-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/abuabdullahakash/awe-image-optimizer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/abuabdullahakash/awe-image-optimizer?label=release)](https://github.com/abuabdullahakash/awe-image-optimizer/releases/latest)

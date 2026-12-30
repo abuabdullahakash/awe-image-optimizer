@@ -3,7 +3,7 @@
  * Plugin Name:       AWE Image Optimizer
  * Plugin URI:        https://github.com/abuabdullahakash/awe-image-optimizer
  * Description:       Zero-bloat local WebP and AVIF image optimizer with memory guard, max-width resize, URL sync, Media Library savings, backup manager, and WP-CLI.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Author:            Abu Abdullah Akash
  * Author URI:        https://www.linkedin.com/in/akash-wpexpert
  * License:           GPLv2 or later
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define Plugin Constants.
 if ( ! defined( 'AWEIO_VERSION' ) ) {
-	define( 'AWEIO_VERSION', '2.0.1' );
+	define( 'AWEIO_VERSION', '2.0.2' );
 }
 if ( ! defined( 'AWEIO_PLUGIN_DIR' ) ) {
 	define( 'AWEIO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

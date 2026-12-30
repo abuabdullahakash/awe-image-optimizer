@@ -441,6 +441,9 @@ class AWEIO_Optimizer {
 			$meta['width']  = (int) $main_result['width'];
 			$meta['height'] = (int) $main_result['height'];
 		}
+		if ( file_exists( $new_main_file ) ) {
+			$meta['filesize'] = (int) filesize( $new_main_file );
+		}
 
 		$upload_dir  = wp_upload_dir();
 		$basedir     = trailingslashit( $upload_dir['basedir'] );
@@ -465,6 +468,9 @@ class AWEIO_Optimizer {
 						$replacements[ $rel_prefix . $size_info['file'] ] = $rel_prefix . wp_basename( $new_thumb );
 						$meta['sizes'][ $size ]['file']                   = wp_basename( $new_thumb );
 						$meta['sizes'][ $size ]['mime-type']              = $target_mime;
+						if ( file_exists( $new_thumb ) ) {
+							$meta['sizes'][ $size ]['filesize'] = (int) filesize( $new_thumb );
+						}
 
 						if ( ! $backup ) {
 							wp_delete_file( $thumb_path );
